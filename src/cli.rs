@@ -1,3 +1,4 @@
+use acta::repository;
 use clap::{Parser, Subcommand};
 
 pub fn parse_args() -> Args {
@@ -6,12 +7,25 @@ pub fn parse_args() -> Args {
 
 pub fn handle_command(command: Commands) {
     match command {
-        Commands::List { completed, pending } => println!("Listing"),
-        Commands::Add { todo } => println!("Adding"),
-        Commands::Complete { id } => println!("Completing"),
-        Commands::Edit { id, todo } => println!("Editing"),
-        Commands::Delete { id } => println!("Deleting"),
-        Commands::Export {} => println!("Exporting"),
+        Commands::List { completed, pending } => {
+            let todos = repository.load();
+            println!("Listing todos, completed {completed} pending {pending}")
+        }
+        Commands::Add { todo } => {
+            println!("Adding a todo: {todo}")
+        }
+        Commands::Complete { id } => {
+            println!("Completing todo {id}")
+        }
+        Commands::Edit { id, todo } => {
+            println!("Editing todo {id} with {todo}")
+        }
+        Commands::Delete { id } => {
+            println!("Deleting todo {id}")
+        }
+        Commands::Export {} => {
+            println!("Exporting")
+        }
     }
 }
 
@@ -32,11 +46,11 @@ pub enum Commands {
         pending: bool,
     },
     Add {
-        #[arg(short, long)]
+        #[arg(index = 1)]
         todo: String,
     },
     Complete {
-        #[arg(short, long)]
+        #[arg(index = 1)]
         id: u64,
     },
     Edit {
@@ -47,7 +61,7 @@ pub enum Commands {
         todo: String,
     },
     Delete {
-        #[arg(short, long)]
+        #[arg(index = 1)]
         id: u64,
     },
     Export {},

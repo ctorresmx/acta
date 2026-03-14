@@ -28,6 +28,12 @@ pub enum ActaError {
     /// Indicates that the user's home directory could not be determined
     #[error("Could not find home directory")]
     HomeDir,
+    /// Indicats the particular todo wasn't found
+    #[error("Could not find the todo")]
+    NotFound(u64),
+    /// Error when the specific todo is invalid
+    #[error("Invalid todo: {0}")]
+    InvalidTodo(String),
 }
 
 /// Initializes the storage file in the home directory

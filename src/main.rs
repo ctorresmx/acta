@@ -1,6 +1,7 @@
 mod cli;
 
 use acta::persistence;
+use acta::repository;
 
 use crate::cli::{handle_command, parse_args};
 
